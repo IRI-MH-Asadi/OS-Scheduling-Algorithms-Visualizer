@@ -577,8 +577,23 @@ class SchedulerApp:
         ax.set_xlabel('Time')
         ax.set_yticks([y+4 for y in y_map.values()])
         ax.set_yticklabels(list(y_map.keys()))
+        
+        # Calculate the maximum time value from the schedule
+        max_time = max(e for _, _, e in schedule) if schedule else 10
+        
+        # Set x-axis limits and ticks - this is the key change
+        ax.set_xlim(0, max_time)
+        
+        # Force ticks at every integer value
+        ticks = list(range(0, int(max_time) + 1))
+        ax.set_xticks(ticks)
+        
+        # Format tick labels to be readable even with many ticks
+        plt.xticks(rotation=45, fontsize=8)
+        
         ax.grid(True, axis='x', linestyle='--', alpha=0.4)
-        ax.relim(); ax.autoscale_view()
+        ax.relim()
+        ax.autoscale_view()
 
     def _add_comparison_tab(self):
         frame = ttk.Frame(self.nb)
